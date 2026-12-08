@@ -485,7 +485,7 @@
     <section class="bloco-categoria" data-categoria="batatas">
       <div class="secao-header">
         <h2>BATATAS</h2>
-        <span>8 itens</span>
+        <span>9 itens</span>
       </div>
       <div class="lista-itens">
         <article class="item-card">
@@ -539,9 +539,17 @@
         <article class="item-card">
           <div class="item-info">
             <div class="item-nome">Calabacon</div>
-            <div class="item-preco">R$ 55,90</div>
+            <div class="item-preco">R$ 56,90</div>
           </div>
-          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Calabacon', 55.90)">+</button>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Calabacon', 56.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Calafrango</div>
+            <div class="item-preco">R$ 54,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Calafrango', 54.90)">+</button>
         </article>
 
         <article class="item-card">
@@ -565,9 +573,9 @@
           <div class="item-info">
             <div class="item-nome">Combo Simples</div>
             <div class="item-desc">Lanches + fritas com cheddar e bacon</div>
-            <div class="item-preco">R$ 47,00</div>
+            <div class="item-preco">R$ 49,90</div>
           </div>
-          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Simples', 47.00)">+</button>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Simples', 49.90)">+</button>
         </article>
 
         <article class="item-card">
@@ -602,23 +610,23 @@
     <section class="bloco-categoria" data-categoria="porcoes">
       <div class="secao-header">
         <h2>PORÇÕES</h2>
-        <span>8 itens</span>
+        <span>9 itens</span>
       </div>
       <div class="lista-itens">
         <article class="item-card">
           <div class="item-info">
             <div class="item-nome">Barca</div>
             <div class="item-desc">Carnes, fritas, calabresa, empanados e molho</div>
-            <div class="item-preco">R$ 67,90</div>
+            <div class="item-preco">R$ 68,90</div>
           </div>
-          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Barca', 67.90)">+</button>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Barca', 68.90)">+</button>
         </article>
 
         <article class="item-card">
           <div class="item-info">
             <div class="item-nome">Barca de Anéis de Cebola</div>
             <div class="item-desc">Anéis de cebola, calabresa, fritas e carne</div>
-            <div class="item-preco">R$ 28,90</div>
+            <div class="item-preco">R$ 65,00</div>
           </div>
           <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Barca de Anéis de Cebola', 65.00)">+</button>
         </article>
@@ -626,9 +634,9 @@
         <article class="item-card">
           <div class="item-info">
             <div class="item-nome">Bife na Chapa</div>
-            <div class="item-preco">R$ 31,50</div>
+            <div class="item-preco">R$ 35,90</div>
           </div>
-          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Bife na Chapa', 31.50)">+</button>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Bife na Chapa', 35.90)">+</button>
         </article>
 
         <article class="item-card">
@@ -643,9 +651,17 @@
         <article class="item-card">
           <div class="item-info">
             <div class="item-nome">Calabresa</div>
-            <div class="item-preco">R$ 28,90</div>
+            <div class="item-preco">R$ 24,90</div>
           </div>
-          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Calabresa', 28.90)">+</button>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Calabresa', 24.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Fritas Simples</div>
+            <div class="item-preco">R$ 20,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Fritas Simples', 20.90)">+</button>
         </article>
 
         <article class="item-card">
