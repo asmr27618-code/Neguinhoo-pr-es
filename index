@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neguinho Porções</title>
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --card: #16161a;
+      --card-2: #1b1b20;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --orange: #f59e0b;
+      --orange-hover: #d97706;
+      --green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 120px;
+    }
+
+    a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .topo {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .badge-topo {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--orange);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .topo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .subinfo {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .acoes-topo {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-destaque {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .filtros {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(12, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .filtro-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filtro-btn.ativo {
+      background: var(--orange);
+      color: #111111;
+      border-color: var(--orange);
+    }
+
+    .cardapio-wrap {
+      padding: 8px 16px 0;
+    }
+
+    .bloco-categoria {
+      margin-top: 14px;
+      margin-bottom: 22px;
+    }
+
+    .secao-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .secao-header h2 {
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .secao-header span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .lista-itens {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-nome {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .item-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .item-preco {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .btn-mais {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: none;
+      background: var(--orange);
+      color: #111111;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-mais:active {
+      background: var(--orange-hover);
+      transform: scale(0.97);
+    }
+
+    .barra-inferior {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--orange);
+      color: #111111;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-pedido {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #0c0c0e;
+      overflow-y: auto;
+      padding: 18px 16px 120px;
+    }
+
+    .modal-pedido.aberto {
+      display: block;
+    }
+
+    .modal-pedido h2 {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .pedido-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pedido-item-nome {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+
+    .pedido-item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controles-qtd {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-qtd {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qtd-num {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .resumo-caixa {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 16px 0 18px;
+    }
+
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .resumo-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .resumo-total span:first-child {
+      color: var(--text);
+    }
+
+    .campo-grupo {
+      margin-bottom: 14px;
+    }
+
+    .campo-grupo label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .campo-grupo input,
+    .campo-grupo select,
+    .campo-grupo textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .campo-grupo textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn-enviar-zap {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--green);
+      color: #052e16;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-continuar {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="badge-topo">Delivery rápido e bem servido</div>
+    <h1>NEGUINHO PORÇÕES</h1>
+    <p class="subinfo">Pariquera-Açu · Apenas Entrega (Taxa R$ 3,00)</p>
+    <div class="acoes-topo">
+      <a class="pill pill-destaque" href="https://wa.me/5513996569597" target="_blank" rel="noopener">
+        (13) 99656-9597
+      </a>
+      <span class="pill">Entrega · R$ 3,00</span>
+    </div>
+  </header>
+
+  <nav class="filtros" aria-label="Categorias">
+    <button type="button" class="filtro-btn ativo" data-categoria="todos">Todos</button>
+    <button type="button" class="filtro-btn" data-categoria="lanches">Lanches</button>
+    <button type="button" class="filtro-btn" data-categoria="batatas">Batatas</button>
+    <button type="button" class="filtro-btn" data-categoria="combos">Combos</button>
+    <button type="button" class="filtro-btn" data-categoria="porcoes">Porções</button>
+    <button type="button" class="filtro-btn" data-categoria="pasteis">Pastéis</button>
+    <button type="button" class="filtro-btn" data-categoria="bebidas">Bebidas</button>
+  </nav>
+
+  <main class="cardapio-wrap" id="cardapio-wrap">
+    <!-- 1. LANCHES -->
+    <section class="bloco-categoria" data-categoria="lanches">
+      <div class="secao-header">
+        <h2>LANCHES</h2>
+        <span>9 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Burguer</div>
+            <div class="item-preco">R$ 13,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Burguer', 13.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Salada</div>
+            <div class="item-preco">R$ 17,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Salada', 17.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Bacon</div>
+            <div class="item-preco">R$ 18,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Bacon', 18.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Calabresa</div>
+            <div class="item-preco">R$ 21,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Calabresa', 21.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Calabacon</div>
+            <div class="item-preco">R$ 22,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Calabacon', 22.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">X-Frango</div>
+            <div class="item-preco">R$ 20,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('X-Frango', 20.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Hot Dog</div>
+            <div class="item-preco">R$ 16,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Hot Dog', 16.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">DOG BACON</div>
+            <div class="item-preco">R$ 19,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('DOG BACON', 19.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">DOG CALABRESA</div>
+            <div class="item-preco">R$ 19,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('DOG CALABRESA', 19.90)">+</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. BATATAS -->
+    <section class="bloco-categoria" data-categoria="batatas">
+      <div class="secao-header">
+        <h2>BATATAS</h2>
+        <span>8 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Moda</div>
+            <div class="item-preco">R$ 50,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Moda', 50.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Q/P</div>
+            <div class="item-preco">R$ 50,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Q/P', 50.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Frango Catupiry</div>
+            <div class="item-preco">R$ 50,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Frango Catupiry', 50.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Frango com Queijo</div>
+            <div class="item-preco">R$ 53,50</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Frango com Queijo', 53.50)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Bacon</div>
+            <div class="item-preco">R$ 54,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Bacon', 54.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Calabresa</div>
+            <div class="item-preco">R$ 54,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Calabresa', 54.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Calabacon</div>
+            <div class="item-preco">R$ 55,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Calabacon', 55.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Carne Seca</div>
+            <div class="item-preco">R$ 68,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Batata Carne Seca', 68.90)">+</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. COMBOS -->
+    <section class="bloco-categoria" data-categoria="combos">
+      <div class="secao-header">
+        <h2>COMBOS</h2>
+        <span>4 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Simples</div>
+            <div class="item-desc">Lanches + fritas com cheddar e bacon</div>
+            <div class="item-preco">R$ 47,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Simples', 47.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Coxinhas</div>
+            <div class="item-desc">Lanches + fritas com cheddar e bacon + coxinhas</div>
+            <div class="item-preco">R$ 52,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Coxinhas', 52.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Tiras</div>
+            <div class="item-desc">Lanches + fritas com cheddar e bacon + tiras de frango</div>
+            <div class="item-preco">R$ 52,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Tiras', 52.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Combo Hot Dog</div>
+            <div class="item-preco">R$ 51,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Combo Hot Dog', 51.90)">+</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PORÇÕES -->
+    <section class="bloco-categoria" data-categoria="porcoes">
+      <div class="secao-header">
+        <h2>PORÇÕES</h2>
+        <span>8 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Barca</div>
+            <div class="item-desc">Carnes, fritas, calabresa, empanados e molho</div>
+            <div class="item-preco">R$ 67,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Barca', 67.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Barca de Anéis de Cebola</div>
+            <div class="item-desc">Anéis de cebola, calabresa, fritas e carne</div>
+            <div class="item-preco">R$ 28,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Barca de Anéis de Cebola', 65.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Bife na Chapa</div>
+            <div class="item-preco">R$ 31,50</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Bife na Chapa', 31.50)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Tiras</div>
+            <div class="item-desc">Empanadas com limão</div>
+            <div class="item-preco">R$ 27,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Tiras', 27.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Calabresa</div>
+            <div class="item-preco">R$ 28,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Calabresa', 28.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Fritas</div>
+            <div class="item-preco">R$ 23,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Fritas', 23.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Aneis de Cebolas</div>
+            <div class="item-preco">R$ 28,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Aneis de Cebolas', 28.90)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Coxinhas</div>
+            <div class="item-preco">R$ 28,90</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Coxinhas', 28.90)">+</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. PASTÉIS -->
+    <section class="bloco-categoria" data-categoria="pasteis">
+      <div class="secao-header">
+        <h2>PASTÉIS</h2>
+        <span>6 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Carne</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Carne', 12.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Frango c/ Catupiry</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Frango c/ Catupiry', 12.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Pizza</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Pizza', 12.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Presunto e Queijo</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Presunto e Queijo', 12.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Calabresa</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Calabresa', 12.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Carne com Queijo</div>
+            <div class="item-preco">R$ 12,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Pastel Carne com Queijo', 12.00)">+</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. BEBIDAS -->
+    <section class="bloco-categoria" data-categoria="bebidas">
+      <div class="secao-header">
+        <h2>BEBIDAS</h2>
+        <span>5 itens</span>
+      </div>
+      <div class="lista-itens">
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Coca Cola 2,5LT</div>
+            <div class="item-preco">R$ 18,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Coca Cola 2,5LT', 18.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Guaraná Kuat</div>
+            <div class="item-preco">R$ 15,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Guaraná Kuat', 15.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Fanta Laranja 2LT</div>
+            <div class="item-preco">R$ 15,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Fanta Laranja 2LT', 15.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Coca Lata</div>
+            <div class="item-preco">R$ 6,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Coca Lata', 6.00)">+</button>
+        </article>
+
+        <article class="item-card">
+          <div class="item-info">
+            <div class="item-nome">Guaraná Antártica</div>
+            <div class="item-preco">R$ 6,00</div>
+          </div>
+          <button type="button" class="btn-mais" onclick="adicionarAoCarrinho('Guaraná Antártica', 6.00)">+</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra-inferior" onclick="abrirPedido()">
+    <span id="barra-qtd">0 itens</span>
+    <span id="barra-ver-pedido">Ver Pedido · R$ 0,00</span>
+  </div>
+
+  <section class="modal-pedido" id="modal-pedido" aria-label="Seu Pedido">
+    <h2>Seu Pedido</h2>
+    <div id="lista-pedido"></div>
+
+    <div class="resumo-caixa">
+      <div class="resumo-linha">
+        <span>Valor dos lanches/itens:</span>
+        <span id="resumo-subtotal">R$ 0,00</span>
+      </div>
+      <div class="resumo-linha">
+        <span>Taxa de entrega:</span>
+        <span id="resumo-taxa">R$ 3,00</span>
+      </div>
+      <div class="resumo-total">
+        <span>Total:</span>
+        <span id="resumo-total">R$ 3,00</span>
+      </div>
+    </div>
+
+    <div class="campo-grupo">
+      <label for="cliente-nome">Seu Nome</label>
+      <input type="text" id="cliente-nome" placeholder="Ex: João" />
+    </div>
+
+    <div class="campo-grupo">
+      <label for="cliente-endereco">Endereço Completo para Entrega (Rua, Número e Bairro)</label>
+      <input type="text" id="cliente-endereco" placeholder="Ex: Rua Carlos Botelho, 58 - Centro" />
+    </div>
+
+    <div class="campo-grupo">
+      <label for="forma-pagamento">Forma de Pagamento</label>
+      <select id="forma-pagamento">
+        <option value="Pix">Pix</option>
+        <option value="Dinheiro">Dinheiro</option>
+        <option value="Cartão">Cartão</option>
+      </select>
+    </div>
+
+    <div class="campo-grupo">
+      <label for="observacoes">Observações (opcional)</label>
+      <textarea id="observacoes" placeholder="Ex: Sem cebola, sabor do pastel..."></textarea>
+    </div>
+
+    <button type="button" class="btn-enviar-zap" onclick="enviarPedidoWhatsApp()">Enviar pedido no WhatsApp</button>
+    <button type="button" class="btn-continuar" onclick="fecharPedido()">Continuar escolhendo</button>
+  </section>
+
+  <script>
+    var TAXA_ENTREGA = 3.00;
+    var WHATS_FONE = "5513996569597";
+    var carrinho = [];
+
+    function formatarMoeda(valor) {
+      return "R$ " + Number(valor || 0).toFixed(2).replace(".", ",");
+    }
+
+    function adicionarAoCarrinho(nome, preco) {
+      var encontrado = false;
+      for (var i = 0; i < carrinho.length; i++) {
+        if (carrinho[i].nome === nome) {
+          carrinho[i].qtd += 1;
+          encontrado = true;
+          break;
+        }
+      }
+      if (!encontrado) {
+        carrinho.push({ nome: nome, preco: Number(preco), qtd: 1 });
+      }
+      atualizarInterfacePedido();
+    }
+
+    function alterarQuantidade(nome, delta) {
+      for (var i = 0; i < carrinho.length; i++) {
+        if (carrinho[i].nome === nome) {
+          carrinho[i].qtd += delta;
+          if (carrinho[i].qtd <= 0) {
+            carrinho.splice(i, 1);
+          }
+          break;
+        }
+      }
+      atualizarInterfacePedido();
+    }
+
+    function calcularSubtotal() {
+      var soma = 0;
+      for (var i = 0; i < carrinho.length; i++) {
+        soma += carrinho[i].preco * carrinho[i].qtd;
+      }
+      return soma;
+    }
+
+    function calcularQuantidadeTotal() {
+      var totalQtd = 0;
+      for (var i = 0; i < carrinho.length; i++) {
+        totalQtd += carrinho[i].qtd;
+      }
+      return totalQtd;
+    }
+
+    function atualizarInterfacePedido() {
+      var qtdTotal = calcularQuantidadeTotal();
+      var subtotal = calcularSubtotal();
+      var totalComTaxa = qtdTotal > 0 ? subtotal + TAXA_ENTREGA : 0;
+
+      document.getElementById("barra-qtd").innerText = qtdTotal + (qtdTotal === 1 ? " item" : " itens");
+      document.getElementById("barra-ver-pedido").innerText = "Ver Pedido · " + formatarMoeda(totalComTaxa);
+
+      var listaEl = document.getElementById("lista-pedido");
+      if (carrinho.length === 0) {
+        listaEl.innerHTML = "<p style='color:#a1a1aa;padding:12px 0;'>Nenhum item adicionado ainda.</p>";
+      } else {
+        var html = "";
+        for (var i = 0; i < carrinho.length; i++) {
+          var item = carrinho[i];
+          var nomeEscapado = item.nome.replace(/'/g, "\\'");
+          html +=
+            "<div class='pedido-item'>" +
+              "<div>" +
+                "<div class='pedido-item-nome'>" + item.nome + "</div>" +
+                "<div class='pedido-item-sub'>" + formatarMoeda(item.preco) + " cada</div>" +
+              "</div>" +
+              "<div class='controles-qtd'>" +
+                "<button type='button' class='btn-qtd' onclick=\"alterarQuantidade('" + nomeEscapado + "', -1)\">-</button>" +
+                "<span class='qtd-num'>" + item.qtd + "</span>" +
+                "<button type='button' class='btn-qtd' onclick=\"alterarQuantidade('" + nomeEscapado + "', 1)\">+</button>" +
+              "</div>" +
+            "</div>";
+        }
+        listaEl.innerHTML = html;
+      }
+
+      document.getElementById("resumo-subtotal").innerText = formatarMoeda(subtotal);
+      document.getElementById("resumo-taxa").innerText = formatarMoeda(TAXA_ENTREGA);
+      document.getElementById("resumo-total").innerText = formatarMoeda(qtdTotal > 0 ? subtotal + TAXA_ENTREGA : TAXA_ENTREGA);
+    }
+
+    function abrirPedido() {
+      atualizarInterfacePedido();
+      document.getElementById("modal-pedido").classList.add("aberto");
+    }
+
+    function fecharPedido() {
+      document.getElementById("modal-pedido").classList.remove("aberto");
+    }
+
+    function enviarPedidoWhatsApp() {
+      if (carrinho.length === 0) {
+        alert("Adicione pelo menos um item antes de enviar.");
+        return;
+      }
+
+      var nome = document.getElementById("cliente-nome").value.trim();
+      var endereco = document.getElementById("cliente-endereco").value.trim();
+      var pagamento = document.getElementById("forma-pagamento").value;
+      var obs = document.getElementById("observacoes").value.trim();
+
+      var subtotal = calcularSubtotal();
+      var total = subtotal + TAXA_ENTREGA;
+      var linhas = ["*Pedido - Neguinho Porções*", ""];
+
+      for (var i = 0; i < carrinho.length; i++) {
+        var item = carrinho[i];
+        linhas.push("• " + item.qtd + "x " + item.nome + " — " + formatarMoeda(item.preco * item.qtd));
+      }
+
+      linhas.push("");
+      linhas.push("Itens: " + formatarMoeda(subtotal));
+      linhas.push("Taxa de entrega (Pariquera-Açu): " + formatarMoeda(TAXA_ENTREGA));
+      linhas.push("*Total: " + formatarMoeda(total) + "*");
+      linhas.push("");
+      if (nome) linhas.push("Nome: " + nome);
+      if (endereco) linhas.push("Endereço: " + endereco);
+      linhas.push("Pagamento: " + pagamento);
+      if (obs) linhas.push("Observações: " + obs);
+
+      var url = "https://wa.me/" + WHATS_FONE + "?text=" + encodeURIComponent(linhas.join("\n"));
+      window.open(url, "_blank");
+    }
+
+    function configurarFiltros() {
+      var botoes = document.querySelectorAll(".filtro-btn");
+      var blocos = document.querySelectorAll(".bloco-categoria");
+
+      for (var i = 0; i < botoes.length; i++) {
+        botoes[i].addEventListener("click", function () {
+          for (var j = 0; j < botoes.length; j++) {
+            botoes[j].classList.remove("ativo");
+          }
+          this.classList.add("ativo");
+
+          var cat = this.getAttribute("data-categoria");
+
+          for (var k = 0; k < blocos.length; k++) {
+            var blocoCat = blocos[k].getAttribute("data-categoria");
+            if (cat === "todos" || blocoCat === cat) {
+              blocos[k].style.display = "block";
+            } else {
+              blocos[k].style.display = "none";
+            }
+          }
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      configurarFiltros();
+      atualizarInterfacePedido();
+    });
+  </script>
+</body>
+</html>
